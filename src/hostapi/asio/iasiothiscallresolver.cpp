@@ -411,7 +411,7 @@ void IASIOThiscallResolver::getDriverName(char *name)
     CALL_VOID_THISCALL_1( that_, 16, name );
 }
 
-long IASIOThiscallResolver::getDriverVersion()
+ASIOInt32 IASIOThiscallResolver::getDriverVersion()
 {
     ASIOBool result;
     CALL_THISCALL_0( result, that_, 20 );
@@ -437,22 +437,22 @@ ASIOError IASIOThiscallResolver::stop()
     return result;
 }
 
-ASIOError IASIOThiscallResolver::getChannels(long *numInputChannels, long *numOutputChannels)
+ASIOError IASIOThiscallResolver::getChannels(ASIOInt32 *numInputChannels, ASIOInt32 *numOutputChannels)
 {
     ASIOBool result;
     CALL_THISCALL_2( result, that_, 36, numInputChannels, numOutputChannels );
     return result;
 }
 
-ASIOError IASIOThiscallResolver::getLatencies(long *inputLatency, long *outputLatency)
+ASIOError IASIOThiscallResolver::getLatencies(ASIOInt32 *inputLatency, ASIOInt32 *outputLatency)
 {
     ASIOBool result;
     CALL_THISCALL_2( result, that_, 40, inputLatency, outputLatency );
     return result;
 }
 
-ASIOError IASIOThiscallResolver::getBufferSize(long *minSize, long *maxSize,
-        long *preferredSize, long *granularity)
+ASIOError IASIOThiscallResolver::getBufferSize(ASIOInt32 *minSize, ASIOInt32 *maxSize,
+        ASIOInt32 *preferredSize, ASIOInt32 *granularity)
 {
     ASIOBool result;
     CALL_THISCALL_4( result, that_, 44, minSize, maxSize, preferredSize, granularity );
@@ -480,14 +480,14 @@ ASIOError IASIOThiscallResolver::setSampleRate(ASIOSampleRate sampleRate)
     return result;
 }
 
-ASIOError IASIOThiscallResolver::getClockSources(ASIOClockSource *clocks, long *numSources)
+ASIOError IASIOThiscallResolver::getClockSources(ASIOClockSource *clocks, ASIOInt32 *numSources)
 {
     ASIOBool result;
     CALL_THISCALL_2( result, that_, 60, clocks, numSources );
     return result;
 }
 
-ASIOError IASIOThiscallResolver::setClockSource(long reference)
+ASIOError IASIOThiscallResolver::setClockSource(ASIOInt32 reference)
 {
     ASIOBool result;
     CALL_THISCALL_1( result, that_, 64, reference );
@@ -509,7 +509,7 @@ ASIOError IASIOThiscallResolver::getChannelInfo(ASIOChannelInfo *info)
 }
 
 ASIOError IASIOThiscallResolver::createBuffers(ASIOBufferInfo *bufferInfos,
-        long numChannels, long bufferSize, ASIOCallbacks *callbacks)
+        ASIOInt32 numChannels, ASIOInt32 bufferSize, ASIOCallbacks *callbacks)
 {
     ASIOBool result;
     CALL_THISCALL_4( result, that_, 76, bufferInfos, numChannels, bufferSize, callbacks );
@@ -530,7 +530,7 @@ ASIOError IASIOThiscallResolver::controlPanel()
     return result;
 }
 
-ASIOError IASIOThiscallResolver::future(long selector,void *opt)
+ASIOError IASIOThiscallResolver::future(ASIOInt32 selector,void *opt)
 {
     ASIOBool result;
     CALL_THISCALL_2( result, that_, 88, selector, opt );

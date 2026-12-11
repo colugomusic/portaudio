@@ -75,6 +75,9 @@ if(ASIO_ROOT)
       "${ASIO_ROOT}/host/pc/patched_asiolist.cpp"
     )
     target_include_directories(ASIO::host INTERFACE
+      # ASIO SDK 2.3.5+ includes headers relative to the SDK root,
+      # e.g. "host/pc/asiolist.h" and "common/iasiodrv.h".
+      "${ASIO_ROOT}"
       "${ASIO_ROOT}/common"
       "${ASIO_ROOT}/host"
       "${ASIO_ROOT}/host/pc"

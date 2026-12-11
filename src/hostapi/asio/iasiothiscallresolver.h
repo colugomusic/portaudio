@@ -155,24 +155,24 @@ public:
     // Methods from the IASIO interface, implemented as forwarning calls to that.
 	virtual ASIOBool init(void *sysHandle);
 	virtual void getDriverName(char *name);
-	virtual long getDriverVersion();
+	virtual ASIOInt32 getDriverVersion();
 	virtual void getErrorMessage(char *string);
 	virtual ASIOError start();
 	virtual ASIOError stop();
-	virtual ASIOError getChannels(long *numInputChannels, long *numOutputChannels);
-	virtual ASIOError getLatencies(long *inputLatency, long *outputLatency);
-	virtual ASIOError getBufferSize(long *minSize, long *maxSize, long *preferredSize, long *granularity);
+	virtual ASIOError getChannels(ASIOInt32 *numInputChannels, ASIOInt32 *numOutputChannels);
+	virtual ASIOError getLatencies(ASIOInt32 *inputLatency, ASIOInt32 *outputLatency);
+	virtual ASIOError getBufferSize(ASIOInt32 *minSize, ASIOInt32 *maxSize, ASIOInt32 *preferredSize, ASIOInt32 *granularity);
 	virtual ASIOError canSampleRate(ASIOSampleRate sampleRate);
 	virtual ASIOError getSampleRate(ASIOSampleRate *sampleRate);
 	virtual ASIOError setSampleRate(ASIOSampleRate sampleRate);
-	virtual ASIOError getClockSources(ASIOClockSource *clocks, long *numSources);
-	virtual ASIOError setClockSource(long reference);
+	virtual ASIOError getClockSources(ASIOClockSource *clocks, ASIOInt32 *numSources);
+	virtual ASIOError setClockSource(ASIOInt32 reference);
 	virtual ASIOError getSamplePosition(ASIOSamples *sPos, ASIOTimeStamp *tStamp);
 	virtual ASIOError getChannelInfo(ASIOChannelInfo *info);
-	virtual ASIOError createBuffers(ASIOBufferInfo *bufferInfos, long numChannels, long bufferSize, ASIOCallbacks *callbacks);
+	virtual ASIOError createBuffers(ASIOBufferInfo *bufferInfos, ASIOInt32 numChannels, ASIOInt32 bufferSize, ASIOCallbacks *callbacks);
 	virtual ASIOError disposeBuffers();
 	virtual ASIOError controlPanel();
-	virtual ASIOError future(long selector,void *opt);
+	virtual ASIOError future(ASIOInt32 selector,void *opt);
 	virtual ASIOError outputReady();
 
     // Class method, see ASIOInit() macro below.
